@@ -10,7 +10,7 @@ jobs:
       - name: Show OS
         run: |
           echo "This job is running on a Ubuntu unner."
-          echo ${{ RUNNER_OS }}
+          echo "${{ runner.os }}"
   windows-echo:
     name: windows-echo
     runs-on: windows-latest
