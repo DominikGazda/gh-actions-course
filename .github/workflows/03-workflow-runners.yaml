@@ -1,0 +1,29 @@
+name:  03 - Workflow Runners
+
+on: push
+
+jobs:
+  ubuntu-echo:
+    name: ubuntu-echo
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show OS
+        run: |
+          echo "This job is running on a Ubuntu unner."
+          echo ${{ RUNNER_OS }}
+  windows-echo:
+    name: windows-echo
+    runs-on: windows-latest
+    steps:
+      - name: Show OS
+        run: |
+          echo "This job is running on a Ubuntu unner."
+          echo "${{ runner.os }}"
+  mac-echo:
+    name: mac-echo
+    runs-on: macos-latest
+    steps:
+      - name: Show OS
+        run: |
+          echo "This job is running on a Ubuntu unner."
+          echo "${{ runner.os }}"
