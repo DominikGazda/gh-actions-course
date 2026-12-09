@@ -17,4 +17,4 @@ jobs:
           echo "Run ID: ${{ github.run_id }}"
           echo "Run number ${{ github.run_number }}"
       - name: Retrieve variable
-        run: echo "Repository variable ${{ MY_VAR }}"
+        run: echo "Repository variable ${{ vars.MY_VAR }}"
