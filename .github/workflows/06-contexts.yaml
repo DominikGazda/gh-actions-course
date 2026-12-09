@@ -41,5 +41,5 @@ jobs:
           echo "Overwritten env: ${{ env.MY_OVERWRITTEN_VAR }}"
       - name: Print again env variables
         run: |
-          echo "Workflow env: ${{ env.MY_WORKFLOW_VAR }}
+          echo "Workflow env: ${{ env.MY_WORKFLOW_VAR }}"
           echo "Overwritten env: ${{ env.MY_OVERWRITTEN_VAR }}"
