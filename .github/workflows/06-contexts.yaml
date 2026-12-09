@@ -1,5 +1,9 @@
 name: 06 - Contexts
 
+env:
+  MY_WORKFLOW_VAR: 'workflow'
+  MY_OVERWRITTEN_VAR: 'workflow'
+
 on:
   push:
   workflow_dispatch:
@@ -13,6 +17,9 @@ run-name: 06 - Contexts | DEBUG - ${{ inputs.debug }}
 jobs:
   echo-data:
     name: echo-data
+    env:
+      MY_JOB_VAR: 'job'
+      MY_OVERWRITTEN_VAR: 'job'
     runs-on: ubuntu-latest
     steps:
       - name: Display information
@@ -26,3 +33,13 @@ jobs:
           echo "Run number ${{ github.run_number }}"
       - name: Retrieve variable
         run: echo "Repository variable ${{ vars.MY_VAR }}"
+      - name: Print env variables
+        env:
+          MY_OVERWRITTEN_VAR: 'step'
+        run: |
+          echo "Workflow env: ${{ env.MY_WORKFLOW_VAR }}"
+          echo "Overwritten env: ${{ env.MY_OVERWRITTEN_VAR }}"
+      - name: Print again env variables
+        run: |
+          echo "Workflow env: ${{ env.MY_WORKFLOW_VAR }}
+          echo "Overwritten env: ${{ env.MY_OVERWRITTEN_VAR }}"
