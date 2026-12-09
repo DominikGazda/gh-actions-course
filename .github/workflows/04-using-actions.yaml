@@ -7,5 +7,10 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
-      - name: Printing folders
-        run: tree -a -I 'node_modules|.git'
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install Dependencies
+        working-directory: 04-using-actions/react-app
+        run: npm ci
