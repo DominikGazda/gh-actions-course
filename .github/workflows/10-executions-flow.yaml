@@ -18,6 +18,7 @@ jobs:
   unit-tests:
     name: Unit tests
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - name: Running unit tests
         run: echo "Running unit tests..."
@@ -50,7 +51,7 @@ jobs:
       - name: Running load tests
         run: echo "Running load tests.."
   deploy-prod:
-    name: Load tests
+    name: Deploy prod
     runs-on: ubuntu-latest
     needs:
       - e2e-tests
