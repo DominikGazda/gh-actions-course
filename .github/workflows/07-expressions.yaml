@@ -1,0 +1,27 @@
+name: 07 - Expressions
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      debug:
+        type: boolean
+        default: false
+
+jobs:
+  echo:
+    name: echo
+    runs-on: ubuntu-latest
+    steps:
+      - name: [debug] Print start-up data
+        if: ${{ inputs.debug == true }}
+        run: |
+          echo "Triggered by ${{ github.event_name }}"
+          echo "Branch ${{ github.ref }}"
+          echo "Coomit SHA ${{ github.sha }}"
+          echo "Runner OS ${{ runner.os }}"
+      - name: [debug] Print when triggered from main
+        if: ${{ inputs.debug == true && github.ref_name == 'main' }}
+        run: echo "I was triggered from main"
+      - name: Greetings
+        run: echo "Hello, world"
