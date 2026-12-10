@@ -42,6 +42,7 @@ jobs:
   echo-prod:
     name: Echo prod
     runs-on: ubuntu-latest
+    environment: prod
     steps:
       - name: 'Print prod variables'
         run: |
