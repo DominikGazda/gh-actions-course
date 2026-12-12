@@ -8,15 +8,28 @@ jobs:
     runs-on: ubuntu-latest
     name: ${{ matrix.os }}-${{ matrix.node }}
     strategy:
+      fail-fast: false
       matrix:
         node: [24, 26]
         os:
           - ubuntu-latest
           - windows-latest
+        include:
+          - os: ubuntu-latest
+            tag: linux
+          - os: ubuntu-latest
+            node-version: 26
     steps:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
+      - name: Fail if experimental
+        if: ${{ matrix.tag == 'experimental' }}
+        run: exit 22
       - name: Perform some test
-        run: echo "Running tests on OS ${{ matrix.os }}"
+        run: |
+          echo "Running tests on OS ${{ matrix.os }}"
+          sleep 10
+      - name: Upload test results
+        run: echo "Uploading test results..."
