@@ -34,7 +34,7 @@ jobs:
         if: ${{ inputs.use-cache }}
         uses: actions/cache@v6
         with:
-          key: 'deps-node-modules'=${{ hashFiles('13-caching/react-app/package.json') }}
+          key: 'deps-node-modules'-${{ hashFiles('13-caching/react-app/package.json') }}
           path: '13-caching/react-app/node-modules'
       - name: Install dependencies
         run: npm ci
