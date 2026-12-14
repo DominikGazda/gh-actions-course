@@ -1,5 +1,6 @@
 const core = require('@actions/core');
 const exec = require('@actions/exec');
+const github = require('@actions/github');
 
 const BRANCH_NAME_PATTERN = /^[A-Za-z0-9_.\/-]+$/;
 
@@ -15,8 +16,11 @@ async function run() {
     const isTargetValid = isValidName(targetBranch);
     const isDirValid = isValidName(workingDir);
 
+    core.setSecret(ghToken);
+
     if (!isBaseValid || !isTargetValid || !isDirValid) {
         core.setFailed('Branch name or working dir has invalid value')
+        return;
     }
 
     console.log('The value of the base branch: %s', baseBranch);
@@ -24,13 +28,36 @@ async function run() {
     console.log('The value of the working directory: %s', workingDir);
 
     await exec.exec('npm update', [], {cwd: workingDir});
-    const {stdout} = await exec.getExecOutput('git status -s package*.json');
+    const {stdout} = await exec.getExecOutput('git status -s package*.json', [], {cwd: workingDir});
 
     if (stdout.trim()) {
-        core.info('There are update available');
-    } else {
-        core.info('There are no updated available')
+        core.info('There are update available')
+
+        await exec.exec('git', ['checkout', '-b', targetBranch], {cwd: workingDir});
+        await exec.exec('git', ['add', 'package.json', 'package-lock.json'], {cwd: workingDir});
+        await exec.exec('git', ['commit', '-m', 'Update npm dependencies'], {cwd: workingDir});
+        await exec.exec('git', ['push', '-u', 'origin', targetBranch, '--force'], {cwd: workingDir});
+
+        const octokit = github.getOctokit(ghToken);
+
+        try {
+            await octokit.rest.pulls.create({
+                owner: github.context.repo.owner,
+                repo: github.context.repo.repo,
+                title: `Update NPM dependencies`,
+                body: `This pull request updates NPM packages`,
+                base: baseBranch,
+                head: targetBranch
+            });
+        } catch (e) {
+            core.error('[js-dependency-update] : Something went wrong while creating the PR. Check logs below.');
+            core.setFailed(e.message);
+            core.error(e);
+        }
+        return;
     }
+
+    core.info('There are no updated available')
 }
 
 function isValidName(name) {
