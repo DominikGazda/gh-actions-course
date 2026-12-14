@@ -28,6 +28,6 @@ runs:
         path: '${{ inputs.working-dir }}/node_modules'
     - name: Install dependencies
       if: steps.cache.outputs.cache-hit != 'true'
-      run: npm ci ${{ inputs.target-env != 'dev' && '--omit=dev'}}
+      run: npm ci ${{ inputs.target-env != 'dev' && '--omit=dev' || ''}}
       shell: bash
       working-directory: ${{ inputs.working-dir }}
