@@ -32,6 +32,8 @@ async function run() {
 
     if (stdout.trim()) {
         core.info('There are update available')
+        await exec.exec('git', ['config', '--global', 'user.name', 'github-actions[bot]']);
+        await exec.exec('git', ['config', '--global', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
 
         await exec.exec('git', ['checkout', '-b', targetBranch], {cwd: workingDir});
         await exec.exec('git', ['add', 'package.json', 'package-lock.json'], {cwd: workingDir});
