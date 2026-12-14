@@ -1,5 +1,6 @@
 import requests
 import time
+import os
 
 def ping_url(url, delay, max_trials):
     numberOfTrials = 0
