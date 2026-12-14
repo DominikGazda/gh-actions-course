@@ -10,7 +10,7 @@ inputs:
     description: The working directory of the application
     default: .
   target-env:
-    description: "dev" or "prod". Controls whether dev dependencies are installed
+    description: dev or prod. Controls whether dev dependencies are installed
     default: dev
 
 runs:
