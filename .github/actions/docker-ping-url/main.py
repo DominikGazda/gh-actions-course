@@ -24,6 +24,9 @@ def run():
 
     isOk = ping_url(url, delay, max_trials)
 
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+        f.write(f"url-reachable={str(isOk).lower()}\n")
+
     if not isOk:
         raise Exception("Page not found")
 

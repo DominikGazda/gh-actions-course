@@ -30,6 +30,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
       - name: Check for dependency updates
+        id: update-deps
         uses: ./.github/actions/js-dependency-update
         with:
           gh-token: ${{ secrets.GITHUB_TOKEN }}
@@ -37,3 +38,6 @@ jobs:
           base-branch: ${{ inputs.base-branch }}
           target-branch: ${{ inputs.target-branch }}
           debug: ${{ inputs.debug }}
+      - name: Print custom action output
+        run: |
+          echo "Updates available: ${{ steps.update-deps.outputs.updates-available }}"

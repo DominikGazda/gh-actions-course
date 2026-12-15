@@ -1,6 +1,7 @@
 const core = require('@actions/core');
 const exec = require('@actions/exec');
 const github = require('@actions/github');
+const {setOutput} = require("@actions/core");
 
 const BRANCH_NAME_PATTERN = /^[A-Za-z0-9_.\/-]+$/;
 
@@ -31,7 +32,8 @@ async function run() {
     const {stdout} = await exec.getExecOutput('git status -s package*.json', [], {cwd: workingDir});
 
     if (stdout.trim()) {
-        core.info('There are update available')
+        setOutput('updates-available', true);
+        core.info('There are update available');
         await exec.exec('git', ['config', '--global', 'user.name', 'github-actions[bot]']);
         await exec.exec('git', ['config', '--global', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
 
@@ -58,7 +60,7 @@ async function run() {
         }
         return;
     }
-
+    setOutput('updates-available', false);
     core.info('There are no updated available')
 }
 

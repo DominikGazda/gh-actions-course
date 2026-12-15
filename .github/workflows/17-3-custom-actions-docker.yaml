@@ -24,8 +24,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
       - name: Ping url
+        id: ping-url
         uses: ./.github/actions/docker-ping-url
         with:
           url: ${{ inputs.url }}
           delay: ${{ inputs.delay }}
           max_trials: ${{ inputs.max-trials }}
+      - name: Print output from ping url.
+        run: |
+          echo "URL reachable: ${{ steps.ping-url.outputs.url-reachable }}"
