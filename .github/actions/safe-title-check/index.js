@@ -1,4 +1,4 @@
-const core = require('@actions/core');
+import * as core from '@actions/core';
 
 const checkTitle = (title) => {
     console.log(`Branch title: ${title}`);
