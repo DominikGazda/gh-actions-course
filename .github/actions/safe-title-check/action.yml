@@ -1,0 +1,10 @@
+name: Safe title check
+description: Sagely checks the title of a PR
+
+inputs:
+  pr-title:
+    description: 'The PR title'
+
+runs:
+  using: node24
+  main: index.js
