@@ -10,3 +10,5 @@ jobs:
       target-directory: ''
   e2e-tests:
     uses: DominikGazda/github-actions-course-example-e2e/.github/workflows/e2e/yaml@main
+    with:
+      access-token: ${{ secrets.GITHUB_TOKEN }}
